@@ -409,6 +409,37 @@ footer a {
   border: 1px solid var(--line);
   padding: 8px;
 }
+#pilot {
+  margin-top: 16px;
+  padding: 24px 28px;
+  border-radius: 12px;
+  gap: 20px 36px;
+  background: #e2efe6;
+  scroll-margin-top: 16px;
+}
+#pilot h2 {
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+#pilot p {
+  max-width: 78ch;
+  font-size: 15px;
+}
+#pilot-link {
+  flex: none;
+  text-align: center;
+}
+@media (max-width: 760px) {
+  #pilot {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+    gap: 14px;
+  }
+  #pilot h2 {
+    font-size: 21px;
+  }
+}
 #run {
   display: grid;
   grid-template-columns: 1.12fr 1fr;

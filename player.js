@@ -56,6 +56,9 @@
     share: '复制当前时刻的链接',
     close: '关闭',
     sound: '声音开',
+    pilotTitle: '想为自己的项目做横竖版演示？',
+    pilotText: '招募 3 个开源 Web 项目。请通过公开的 GitHub Issue 提供仓库链接和一个演示动作。公开成片前，我会另行征求你的同意。',
+    pilotLink: '报名试用 ↗',
     run: '在本地生成这两段视频',
     prereq:
       '需要 Node.js 20+、支持 libx264 和 AAC 的 FFmpeg、ffprobe、Chrome 或 Playwright Chromium，以及简体中文字体。内置示例无需模型密钥。',
