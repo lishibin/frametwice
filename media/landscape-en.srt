@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:03,500
+English fits. German gets cut off.
+
+2
+00:00:03,500 --> 00:00:07,500
+Let the button fit the text.
+
+3
+00:00:07,500 --> 00:00:12,000
+Try a longer French label.
+
+4
+00:00:12,000 --> 00:00:16,000
+Export a Playwright test.

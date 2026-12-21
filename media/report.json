@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "product": "Locale Pinch",
+  "fps": 30,
+  "voice": false,
+  "results": [
+    {
+      "key": "wide",
+      "base": "landscape-en",
+      "lang": "en",
+      "viewport": [
+        1200,
+        900
+      ],
+      "width": 1920,
+      "height": 1080,
+      "frames": 480,
+      "seconds": 16,
+      "shots": [
+        {
+          "start": 0,
+          "caption": "English fits. German gets cut off.",
+          "action": "show",
+          "focus": {
+            "x": 121,
+            "y": 322.0625,
+            "w": 958,
+            "h": 261.375
+          },
+          "hit": null,
+          "checks": [
+            {
+              "kind": "text",
+              "selector": "#target .label"
+            },
+            {
+              "kind": "fits",
+              "selector": "#base .label",
+              "width": 116,
+              "overflowX": 0,
+              "overflowY": 0
+            },
+            {
+              "kind": "overflow",
+              "selector": "#target .label",
+              "width": 116,
+              "overflowX": 58,
+              "overflowY": 0
+            }
+          ]
+        },
+        {
+          "start": 3.5,
+          "caption": "Let the button fit the text.",
+          "action": "click",
+          "focus": {
+            "x": 600,
+            "y": 322.0625,
+            "w": 479,
+            "h": 261.375
+          },
+          "hit": {
+            "x": 757.78125,
+            "y": 606.453125,
+            "w": 140.15625,
+            "h": 44
+          },
+          "checks": [
+            {
+              "kind": "text",
+              "selector": "#state"
+            },
+            {
+              "kind": "fits",
+              "selector": "#base .label",
+              "width": 107,
+              "overflowX": 0,
+              "overflowY": 0
+            },
+            {
+              "kind": "fits",
+              "selector": "#target .label",
+              "width": 174,
+              "overflowX": 0,
+              "overflowY": 0
+            }
+          ]
+        },
+        {
+          "start": 7.5,
+          "caption": "Try a longer French label.",
+          "action": "select",
+          "focus": {
+            "x": 121,
+            "y": 322.0625,
+            "w": 958,
+            "h": 261.375
+          },
+          "hit": {
+            "x": 143,
+            "y": 259.0625,
+            "w": 155,
+            "h": 44
+          },
+          "checks": [
+            {
+              "kind": "value",
+              "selector": "#locale"
+            },
+            {
+              "kind": "text",
+              "selector": "#target .label"
+            },
+            {
+              "kind": "fits",
+              "selector": "#target .label",
+              "width": 221,
+              "overflowX": 0,
+              "overflowY": 0
+            }
+          ]
+        },
+        {
+          "start": 12,
+          "caption": "Export a Playwright test.",
+          "action": "download",
+          "focus": {
+            "x": 121,
+            "y": 583.4375,
+            "w": 958,
+            "h": 89.03125
+          },
+          "hit": {
+            "x": 905.9375,
+            "y": 606.453125,
+            "w": 151.0625,
+            "h": 44
+          },
+          "checks": [
+            {
+              "kind": "download",
+              "name": "example.spec.mjs"
+            },
+            {
+              "kind": "text",
+              "selector": "#message"
+            }
+          ],
+          "download": "example.spec.mjs"
+        }
+      ]
+    },
+    {
+      "key": "tall",
+      "base": "portrait-zh",
+      "lang": "zh",
+      "viewport": [
+        390,
+        844
+      ],
+      "width": 1080,
+      "height": 1920,
+      "frames": 480,
+      "seconds": 16,
+      "shots": [
+        {
+          "start": 0,
+          "caption": "英文放得下，德语被截断",
+          "action": "show",
+          "focus": {
+            "x": 16.59375,
+            "y": 462.1875,
+            "w": 356.796875,
+            "h": 381.5625
+          },
+          "hit": null,
+          "checks": [
+            {
+              "kind": "text",
+              "selector": "#target .label"
+            },
+            {
+              "kind": "fits",
+              "selector": "#base .label",
+              "width": 116,
+              "overflowX": 0,
+              "overflowY": 0
+            },
+            {
+              "kind": "overflow",
+              "selector": "#target .label",
+              "width": 116,
+              "overflowX": 58,
+              "overflowY": 0
+            }
+          ]
+        },
+        {
+          "start": 3.5,
+          "caption": "让按钮跟着文字变宽",
+          "action": "click",
+          "focus": {
+            "x": 16.59375,
+            "y": 652.46875,
+            "w": 356.796875,
+            "h": 191.28125
+          },
+          "hit": {
+            "x": 30.59375,
+            "y": 924.78125,
+            "w": 160.390625,
+            "h": 44
+          },
+          "checks": [
+            {
+              "kind": "text",
+              "selector": "#state"
+            },
+            {
+              "kind": "fits",
+              "selector": "#base .label",
+              "width": 107,
+              "overflowX": 0,
+              "overflowY": 0
+            },
+            {
+              "kind": "fits",
+              "selector": "#target .label",
+              "width": 174,
+              "overflowX": 0,
+              "overflowY": 0
+            }
+          ]
+        },
+        {
+          "start": 7.5,
+          "caption": "再试试更长的法语",
+          "action": "select",
+          "focus": {
+            "x": 16.59375,
+            "y": 652.46875,
+            "w": 356.796875,
+            "h": 191.28125
+          },
+          "hit": {
+            "x": 30.59375,
+            "y": 267.5,
+            "w": 328.796875,
+            "h": 44
+          },
+          "checks": [
+            {
+              "kind": "value",
+              "selector": "#locale"
+            },
+            {
+              "kind": "text",
+              "selector": "#target .label"
+            },
+            {
+              "kind": "fits",
+              "selector": "#target .label",
+              "width": 221,
+              "overflowX": 0,
+              "overflowY": 0
+            }
+          ]
+        },
+        {
+          "start": 12,
+          "caption": "导出一条回归测试",
+          "action": "download",
+          "focus": {
+            "x": 16.59375,
+            "y": 843.75,
+            "w": 356.796875,
+            "h": 139.03125
+          },
+          "hit": {
+            "x": 198.984375,
+            "y": 924.78125,
+            "w": 160.40625,
+            "h": 44
+          },
+          "checks": [
+            {
+              "kind": "download",
+              "name": "example.spec.mjs"
+            },
+            {
+              "kind": "text",
+              "selector": "#message"
+            }
+          ],
+          "download": "example.spec.mjs"
+        }
+      ]
+    }
+  ],
+  "pair": {
+    "base": "together",
+    "width": 1920,
+    "height": 1080,
+    "frames": 480,
+    "seconds": 16
+  }
+}

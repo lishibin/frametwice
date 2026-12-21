@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f7f3" />
+    <meta
+      name="description"
+      content="Watch one product walkthrough run in two browser layouts. Compare the two videos at the same instant, inspect the checks and run the open-source example locally."
+    />
+    <meta property="og:title" content="FrameTwice · One script, two demo videos" />
+    <meta
+      property="og:description"
+      content="Compare desktop and portrait demos from one Playwright storyboard. Watch all four shots and inspect the 22 checks."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lishibin.github.io/frametwice/media/share.jpg" />
+    <meta
+      property="og:image:alt"
+      content="The same Locale Pinch walkthrough in desktop and phone-width browser layouts."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <title>FrameTwice · One script, two demo videos</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="player.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand" href="./" aria-label="FrameTwice"
+          ><img src="icon.svg" alt="" width="32" height="32" />FrameTwice</a
+        >
+        <nav class="row" aria-label="Project">
+          <button id="lang" lang="zh-CN" type="button">中文</button>
+          <a id="start" href="#run" data-i="start">Quick start</a>
+          <a class="source" href="https://github.com/lishibin/frametwice"
+            ><span>GitHub</span><span aria-hidden="true">↗</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <h1><span data-i="h1">One script,</span> <em data-i="h2">two demo videos.</em></h1>
+          <p data-i="sub">
+            FrameTwice runs the same steps at two browser widths. Switch views at any point.
+          </p>
+        </div>
+        <div id="tabs" class="row" role="group" aria-label="Video layout">
+          <button type="button" data-view="both" aria-pressed="true" data-i="both">Side by side</button>
+          <button type="button" data-view="wide" aria-pressed="false" data-i="wide">Landscape</button>
+          <button type="button" data-view="tall" aria-pressed="false" data-i="tall">Portrait</button>
+        </div>
+      </section>
+      <section id="viewer" aria-label="Locale Pinch">
+        <div id="film" data-view="both">
+          <div id="display">
+            <video
+              id="video"
+              tabindex="0"
+              aria-describedby="transcript"
+              controls
+              playsinline
+              preload="none"
+              poster="media/split.jpg"
+              src="media/split.mp4"
+            ></video>
+            <button type="button" id="overlay" hidden aria-label="Play">
+              <span class="triangle"></span>
+            </button>
+          </div>
+          <div id="bar" hidden>
+            <button id="play" type="button" class="round" aria-label="Play">
+              <span class="triangle"></span>
+            </button>
+            <output id="time" for="scrub" aria-live="off">0:00</output>
+            <div id="track">
+              <div id="rail">
+                <div id="played"></div>
+                <i></i><i></i><i></i>
+              </div>
+              <input
+                id="scrub"
+                type="range"
+                min="0"
+                max="16"
+                step="0.0333333333333333"
+                value="0"
+                aria-label="Position"
+              />
+            </div>
+            <span class="time">0:16</span>
+            <button id="mute" type="button" class="plain" aria-pressed="false" data-i="sound">
+              Sound on
+            </button>
+            <button id="full" type="button" class="plain" aria-label="Full screen">
+              <span class="corners" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p id="notice" role="status" hidden></p>
+        </div>
+        <div id="chapters" role="group" aria-label="Chapters"></div>
+        <div id="proof" class="row">
+          <p>
+            <b
+              ><span class="check" aria-hidden="true">✓</span>
+              <span id="nchecks">22 checks passed</span></b
+            >
+            <span id="fact"></span>
+          </p>
+          <button type="button" id="share" data-i="share">Copy link to this moment</button>
+        </div>
+        <div class="row" id="manual" hidden>
+          <input readonly id="manualLink" aria-label="Link" /><button id="close" data-i="close">
+            Close
+          </button>
+        </div>
+        <p class="sr" id="transcript" data-i="transcript">
+          In this recorded example a German button label overflows by 58 pixels. A click previews the CSS
+          fix. The longer French label then fits. The last action downloads example.spec.mjs in each
+          layout. The music and click sounds contain no speech.
+        </p>
+        <noscript
+          >Enable JavaScript to switch views. The video above has native controls.
+          <a href="media/portrait-zh.mp4">Portrait MP4</a> ·
+          <a href="media/landscape-en.mp4">Landscape MP4</a></noscript
+        >
+      </section>
+      <section id="run">
+        <div>
+          <h2 data-i="run">Make these videos locally</h2>
+          <p data-i="prereq">
+            Use Node.js 20+, FFmpeg with libx264 and AAC, ffprobe, Chrome or Playwright Chromium, and a
+            Chinese font. The sample needs no model key.
+          </p>
+          <div class="cmd">
+            <pre id="commands">
+git clone --depth 1 https://github.com/lishibin/frametwice.git
+cd frametwice
+npm ci
+npm run doctor
+npm run demo</pre
+            >
+            <button id="copy" type="button" data-i="copy">Copy</button>
+          </div>
+          <p class="hint" data-i="output">
+            Open the generated index.html. Each run performs the actions twice, so use test data.
+          </p>
+          <a
+            id="docs"
+            class="link"
+            href="https://github.com/lishibin/frametwice#make-a-video-for-your-app"
+            data-i="guide"
+            >Make a demo for your own app ↗</a
+          >
+        </div>
+        <div class="files">
+          <h2 data-i="files">Example files</h2>
+          <p data-i="details">
+            Locale Pinch runs at 1200 × 900 and 390 × 844 CSS pixels. Both views use desktop Chromium.
+            Your coding agent can write the next storyboard.
+          </p>
+          <div class="filelinks">
+            <a href="media/landscape-en.mp4" download
+              ><span data-i="enfile">Landscape video · English</span><small>MP4 ↓</small></a
+            >
+            <a href="media/portrait-zh.mp4" download
+              ><span data-i="zhfile">Portrait video · Chinese</span><small>MP4 ↓</small></a
+            >
+            <a href="media/together.mp4" download
+              ><span data-i="pairfile">Comparison video</span><small>MP4 ↓</small></a
+            >
+            <a href="media/README.gif" download
+              ><span data-i="gif">README animation</span><small>GIF ↓</small></a
+            >
+            <a href="https://github.com/lishibin/frametwice/blob/main/examples/locale-pinch/story.json"
+              ><span data-i="story">Storyboard</span><small>JSON ↗</small></a
+            >
+            <a href="media/report.json"
+              ><span data-i="report">Check results</span><small>JSON ↗</small></a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap row">
+      <span>FrameTwice <span aria-hidden="true">·</span> MIT</span>
+      <a href="https://github.com/lishibin/frametwice/tree/main/skills/frametwice" data-i="skill"
+        >Agent instructions ↗</a
+      >
+      <a href="https://github.com/lishibin/frametwice/issues" data-i="feedback">Report an issue ↗</a>
+    </footer>
+    <span class="sr" id="msg" role="status"></span>
+  </body>
+</html>
