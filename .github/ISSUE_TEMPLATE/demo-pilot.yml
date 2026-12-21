@@ -1,0 +1,39 @@
+name: "Try FrameTwice on your app · 开源项目试用"
+description: "Request a two-layout demo for one feature of your open-source web app. 为开源 Web 项目的一项功能申请横竖版演示。"
+title: "[Pilot] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        I'm looking for **3 open-source web apps**. I'll reply here to confirm the flow and arrange a handoff. If selected, you'll get two videos and a reusable storyboard. I'd like to hear what you could use in a release and what you would change.
+
+        招募 **3 个开源 Web 项目**。我会在这里确认流程和交付方式。入选后将获得横版、竖版视频和可复用的分镜。试用后请告诉我，哪一段可以直接用于发版，哪一段需要调整。
+
+        **This issue is public.** Use sample data only. Keep credentials, private URLs and customer data out of this form. The clips will stay private unless you separately agree to publication.
+
+        **此 Issue 公开可见。** 仅使用演示数据，请勿填写账号、密钥、私有链接或客户信息。公开成片前会另行征求同意。
+  - type: input
+    id: project
+    attributes:
+      label: "Public repository / 公开仓库"
+      description: "A project you maintain that can run locally without signing in. 请选择自己维护、无需登录就能在本地运行的项目。"
+      placeholder: "https://github.com/owner/project"
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: "One action and its expected result / 一个操作和预期结果"
+      description: "What should happen on both desktop and narrow screens? 桌面和窄屏下，做完这一步应该看到什么？"
+      placeholder: |
+        Choose French. The full Save label should fit inside the button.
+        选择法语，保存按钮里的文字应完整显示。
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: "Local test / 本地试用"
+      options:
+        - label: "I authorize a local demo with sample data. 我同意用演示数据在本地试用。"
+          required: true

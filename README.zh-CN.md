@@ -6,6 +6,8 @@
 
 [![Locale Pinch 在桌面和手机宽度下分别执行同一份分镜](media/frametwice.gif)](https://lishibin.github.io/frametwice/?lang=zh)
 
+**[报名试用](https://github.com/lishibin/frametwice/issues/new?template=demo-pilot.yml)** · 招募 3 个开源 Web 项目。提交公开仓库和一个演示动作，入选后可获得横竖版视频与分镜。公开成片前会另行征求同意。
+
 [Agent Skill](skills/frametwice/SKILL.md) · [分镜格式](STORY.md) · [可运行示例](examples/locale-pinch/story.json)
 
 桌面宽度下按钮并排显示，到了手机宽度，按钮可能改成上下排列或收进菜单。FrameTwice 在两个独立浏览器环境里分别操作网页、测量目标位置和验证结果。任意一步失败，程序会指出是哪个画幅、哪个镜头。

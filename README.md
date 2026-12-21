@@ -6,6 +6,8 @@
 
 [![The same Locale Pinch walkthrough in two layouts, first showing a truncated German label, then a CSS fix, a French label and an exported test.](media/frametwice.gif)](https://lishibin.github.io/frametwice/?lang=en)
 
+**[Request a demo for your app](https://github.com/lishibin/frametwice/issues/new?template=demo-pilot.yml)** · I'm looking for 3 open-source web projects. Share a public repo and one action to demonstrate. Selected maintainers get both videos and the storyboard. I'll ask before publishing your clips.
+
 [Agent instructions](skills/frametwice/SKILL.md) · [Storyboard format](STORY.md) · [Working example](examples/locale-pinch/story.json)
 
 FrameTwice opens your web app twice in fresh browser contexts. It measures each layout, performs the actions and checks their outcomes. A missing mobile control or a failed assertion stops the export at the exact shot.
