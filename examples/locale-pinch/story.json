@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "product": "Locale Pinch",
+  "source": "./index.html",
+  "views": {
+    "wide": {
+      "lang": "en",
+      "query": {
+        "ui": "en"
+      }
+    },
+    "tall": {
+      "lang": "zh",
+      "query": {
+        "ui": "zh"
+      }
+    }
+  },
+  "shots": [
+    {
+      "seconds": 3.5,
+      "caption": {
+        "en": "English fits. German gets cut off.",
+        "zh": "英文放得下，德语被截断"
+      },
+      "focus": ".preview",
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#target .label",
+          "value": "Änderungen speichern"
+        },
+        {
+          "kind": "fits",
+          "selector": "#base .label"
+        },
+        {
+          "kind": "overflow",
+          "selector": "#target .label"
+        }
+      ]
+    },
+    {
+      "seconds": 4,
+      "caption": {
+        "en": "Let the button fit the text.",
+        "zh": "让按钮跟着文字变宽"
+      },
+      "focus": {
+        "wide": "#target",
+        "tall": "#target"
+      },
+      "action": {
+        "kind": "click",
+        "target": "#fix"
+      },
+      "expect": [
+        {
+          "kind": "text",
+          "selector": "#state",
+          "value": {
+            "zh": "修复预览",
+            "en": "Fix preview"
+          }
+        },
+        {
+          "kind": "fits",
+          "selector": "#base .label"
+        },
+        {
+          "kind": "fits",
+          "selector": "#target .label"
+        }
+      ]
+    },
+    {
+      "seconds": 4.5,
+      "caption": {
+        "en": "Try a longer French label.",
+        "zh": "再试试更长的法语"
+      },
+      "focus": {
+        "wide": ".preview",
+        "tall": "#target"
+      },
+      "action": {
+        "kind": "select",
+        "target": "#locale",
+        "value": "fr"
+      },
+      "expect": [
+        {
+          "kind": "value",
+          "selector": "#locale",
+          "value": "fr"
+        },
+        {
+          "kind": "text",
+          "selector": "#target .label",
+          "value": "Enregistrer les modifications"
+        },
+        {
+          "kind": "fits",
+          "selector": "#target .label"
+        }
+      ]
+    },
+    {
+      "seconds": 4,
+      "caption": {
+        "en": "Export a Playwright test.",
+        "zh": "导出一条回归测试"
+      },
+      "focus": ".result",
+      "action": {
+        "kind": "download",
+        "target": "#export"
+      },
+      "expect": [
+        {
+          "kind": "download",
+          "value": "example.spec.mjs"
+        },
+        {
+          "kind": "text",
+          "selector": "#message",
+          "value": "example.spec.mjs"
+        }
+      ]
+    }
+  ]
+}

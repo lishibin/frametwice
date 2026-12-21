@@ -1,0 +1,25 @@
+{
+  "name": "frametwice",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn one agent-authored product walkthrough into landscape and portrait videos from two real browser layouts.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "frametwice": "src/cli.mjs"
+  },
+  "scripts": {
+    "doctor": "node src/cli.mjs doctor",
+    "inspect": "node src/cli.mjs inspect examples/locale-pinch/index.html",
+    "demo": "node src/cli.mjs demo",
+    "check": "node src/cli.mjs check examples/locale-pinch/story.json",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.66.0"
+  }
+}

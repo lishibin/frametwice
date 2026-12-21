@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+out/
+*.partial-*
+playwright-report/
+test-results/
+local-stories/
+*.draft.json
+*.inventory.json

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Locale Pinch · 多语言按钮测试</title>
+<style>
+:root{--ink:#1d282c;--muted:#52626b;--line:#cfd9de;--soft:#f1f5f7;--accent:#076e61;--danger:#aa3322;--code:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f8fafb;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif}
+h1,h2,h3,p{margin:0}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,input:not([type=range]),select{min-height:44px;border:1px solid #aabac2;border-radius:7px;background:#fff;padding:8px 13px}
+button,select,input[type=range]{cursor:pointer}
+button{font-weight:600;font-size:15px;transition:transform 80ms ease-out}
+button:hover{background:#f1f6f7;border-color:#738589}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid #116fc1;outline-offset:3px}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover{background:#035447}
+input{width:100%;font-size:16px}
+input[type=range]{margin:0;min-height:44px;accent-color:var(--accent)}
+code,output,.metric,.tag{font-family:var(--code);font-size:14px}
+[hidden]{display:none!important}
+.wrap{width:min(960px,92%);margin:auto}
+header{border-bottom:1px solid var(--line);background:white}
+header .wrap,.row,.line,.result,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header .wrap{min-height:68px}
+.brand{font:700 21px/1.2 Arial,sans-serif;letter-spacing:-.8px;display:flex;align-items:center;gap:10px}
+.mark{font:700 24px/1 var(--code);letter-spacing:-4px;color:var(--accent);margin-right:4px;transform:translateY(-1px)}
+#lang{border:0;color:var(--accent);padding-inline:12px}
+main{padding-block:36px}
+h1{font-size:clamp(28px,4vw,39px);line-height:1.22;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:20px;line-height:1.35;letter-spacing:-.02em}
+.sub,.hint,.foot{color:var(--muted);font-size:15px}
+.sub{font-size:16px;margin-top:9px}
+.box,details{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}
+.box{margin-top:26px}
+.controls{display:grid;grid-template-columns:155px minmax(0,1fr) minmax(150px,220px);gap:18px;padding:18px 22px;border-bottom:1px solid var(--line)}
+label{display:grid;gap:6px;font-size:14px;font-weight:600;align-content:start;min-width:0}
+label input,label select{font-weight:400}
+#size{font-variant-numeric:tabular-nums}
+.preview{display:grid;grid-template-columns:1fr 1fr}
+article{padding:23px;min-width:0;display:flex;flex-direction:column;gap:14px}
+article+article{border-left:1px solid var(--line)}
+.tag{font-weight:600;color:var(--muted);letter-spacing:.03em}
+.metric{font-weight:600;color:var(--accent);overflow-wrap:anywhere}
+.fail .metric{color:var(--danger)}
+.stage{display:grid;place-items:center;background:var(--soft);min-height:144px;padding:20px 12px;flex:1;border-radius:7px}
+.sample{max-width:100%;min-width:0;text-align:center}
+.example{display:block;width:var(--w,144px);max-width:100%;border:0;border-radius:7px;padding:12px 14px;text-align:center;font:600 16px/22px Arial,sans-serif;background:#203336;color:white;margin:auto;cursor:default}
+.label{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fixed .example{width:fit-content;max-width:100%}
+.fixed .label{white-space:normal;overflow-wrap:anywhere;overflow:visible}
+.fail .example{outline:2px solid #c5442e;outline-offset:3px}
+.measure{border:solid #829096;border-width:0 1px 1px;height:6px;position:relative;margin:12px auto 0}
+.measure span{position:absolute;left:50%;transform:translateX(-50%);top:-5px;white-space:nowrap;font:13px/1.5 var(--code);color:#455860;padding-inline:7px;background:var(--soft)}
+.measure.tiny{border:0}
+.numbers{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.result{border-top:1px solid var(--line);padding:18px 22px;gap:14px}
+.result>div:first-child{flex:1 1 250px}
+#outcome{font-weight:700;font-size:17px}
+#hint{margin-top:4px;font-size:14px}
+#outcome[data-fail=true]{color:var(--danger)}
+.result .row{gap:8px}
+details{margin-top:16px}
+summary{cursor:pointer;padding:16px 22px;font-weight:600}
+summary:hover{background:#f4f8fa}
+summary:focus-visible{outline-offset:-4px}
+.formbody{padding:0 22px 20px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:16px 0}
+.full{grid-column:1/-1}
+.foot{font-size:14px;margin-top:18px;gap:8px}
+.foot button{border:0;font-size:14px;color:var(--accent);background:transparent}
+.foot button:hover{text-decoration:underline}
+#message{color:var(--accent);font-size:15px;margin-top:10px;overflow-wrap:anywhere}
+textarea{font:inherit;width:100%;min-height:140px;padding:10px;resize:vertical;border-radius:6px}
+#err{color:var(--danger);font-size:14px}
+@media(max-width:760px){
+ .controls{grid-template-columns:130px minmax(0,1fr);gap:10px 14px}
+ .controls label:last-child{grid-column:1/-1;display:flex;align-items:center;gap:16px}
+ .controls label:last-child .line{flex-wrap:nowrap;white-space:nowrap}
+ .result .row{width:100%}.result button{flex:1}
+ article{padding:16px}.line{gap:7px}
+}
+@media(max-width:600px){
+ main{padding-block:24px}header .wrap{min-height:58px}
+ .sub{font-size:15px}
+ .controls,.result,.formbody{padding:14px}.controls{grid-template-columns:1fr;gap:10px}
+ .box{margin-top:18px}summary{padding:15px}
+ .preview,.inputs{grid-template-columns:1fr}
+ article{gap:8px;padding:14px}
+ article+article{border:0;border-top:1px solid var(--line)}
+ .stage{min-height:106px;padding-block:16px}
+ .result button{flex:1 1 128px}.metric,.numbers,.tag{font-size:13px}
+ .foot{justify-content:start}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><span class="mark" aria-hidden="true">[↔]</span>Locale Pinch</div>
+  <button id="lang" lang="en">English</button>
+</div></header>
+<main class="wrap">
+<h1 data-en="Does the button still fit after translation?">换个语言，按钮里的字还放得下吗？</h1>
+<p class="sub" data-en="Edit the translation, preview a CSS fix, then export a Playwright test for your coding agent.">换一条译文，预览 CSS 修复效果，再导出一条编程 Agent 能复跑的 Playwright 测试。</p>
+<section class="box" aria-label="Demo">
+  <div class="controls">
+    <label><span data-en="Language">目标语言</span>
+      <select id="locale">
+        <option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="zh">简体中文</option><option value="ja">日本語</option><option value="ar">العربية</option>
+      </select>
+    </label>
+    <label><span data-en="Button text">按钮译文</span><input id="phrase" dir="auto" maxlength="140" value="Änderungen speichern"></label>
+    <label><span class="line"><span data-en="Original width">原始宽度</span><output id="size" for="width">144 px</output></span>
+      <input type="range" min="100" max="240" step="1" value="144" id="width">
+    </label>
+  </div>
+  <div class="preview">
+    <article id="base">
+      <div class="line"><span class="tag">EN · <span data-en="Baseline">对照</span></span><span class="metric"></span></div>
+      <div class="stage"><div class="sample">
+          <span class="example" lang="en"><span class="label">Save changes</span></span>
+          <div class="measure"><span></span></div>
+      </div></div>
+      <p class="numbers"></p>
+    </article>
+    <article id="target">
+      <div class="line"><span class="tag"><span id="localeTag">DE</span> · <span id="state"></span></span><span class="metric"></span></div>
+      <div class="stage"><div class="sample">
+          <span class="example" lang="de" dir="auto"><span class="label">Änderungen speichern</span></span>
+          <div class="measure"><span></span></div>
+      </div></div>
+      <p class="numbers"></p>
+    </article>
+  </div>
+  <div class="result">
+    <div aria-live="polite"><p id="outcome"></p><p id="hint" class="hint"></p></div>
+    <div class="row"><button id="fix" class="primary" aria-pressed="false">预览修复</button><button id="export" data-en="Export demo test">导出示例测试</button></div>
+  </div>
+</section>
+<details id="custom">
+  <summary data-en="Generate a test for my own localhost app">给自己的本地项目生成测试</summary>
+  <form class="formbody" id="config">
+    <p class="hint" data-en="Use two local pages with one stable selector for the text container. This file only generates code. Run it locally to measure your app.">填写两个本地页面和同一个文字容器的选择器。此处只生成代码，运行测试后才会读取你自己的页面。</p>
+    <div class="inputs">
+      <label><span data-en="Baseline URL">原文地址</span><input id="fromUrl" type="url" required placeholder="http://localhost:3000/en/settings"></label>
+      <label><span data-en="Translated URL">译文地址</span><input id="toUrl" type="url" required placeholder="http://localhost:3000/de/settings"></label>
+      <label><span data-en="Expected original label">预期原文</span><input id="fromLabel" required value="Save changes"></label>
+      <label><span data-en="Expected translated label">预期译文</span><input id="toLabel" required value="Änderungen speichern"></label>
+      <label><span data-en="CSS selector for a single block label">唯一的块级文字容器 CSS 选择器</span><input id="selector" required placeholder="[data-testid='save-label']"></label>
+      <label><span data-en="Viewport width in pixels">视口宽度（像素）</span><input id="viewport" value="375" required min="280" max="3840" type="number"></label>
+    </div>
+    <div class="row"><button class="primary" data-en="Download my test">下载项目测试</button><span id="err" role="alert"></span></div>
+  </form>
+</details>
+<div class="foot">
+  <span data-en="Local demo · No model key · Measures the label box only">本地示例 · 无需模型密钥 · 仅测文字容器内部溢出</span>
+  <div class="row"><button id="brief" data-en="Copy agent prompt">复制给 Agent</button><button id="reset" data-en="Reset demo">重置示例</button></div>
+</div>
+<p id="message" role="status"></p>
+<textarea hidden readonly id="fallback" aria-label="Agent prompt"></textarea>
+</main>
+
+<script type="module">
+'use strict';
+const $ = id => document.getElementById(id);
+const translations = {de:'Änderungen speichern',fr:'Enregistrer les modifications',es:'Guardar cambios',zh:'保存更改',ja:'変更を保存',ar:'حفظ التغييرات'};
+const words = Array.from(document.querySelectorAll('[data-en]'), node => [node, node.textContent]);
+let english = new URLSearchParams(location.search).get('ui') === 'en';
+let fixed = false;
+const say = (zh,en) => english ? en : zh;
+function resetNotice(){
+  $('err').textContent = $('message').textContent = '';
+  $('fallback').hidden = true;
+}
+function measure(id){
+  const card = $(id), text = card.querySelector('.label');
+  const box = text.clientWidth, total = text.scrollWidth;
+  const overflow = Math.max(0, total-box);
+  const hasText = Boolean(text.textContent.trim());
+  card.classList.toggle('fail', overflow>0 || !hasText);
+  card.querySelector('.metric').textContent = !hasText ? say('缺少译文','Empty label') :
+    overflow ? say('超出 ','Clipped by ')+overflow+' px' : say('完整显示','Fits');
+  const rule = card.querySelector('.measure');
+  rule.style.width = text.parentElement.offsetWidth+'px';
+  rule.classList.toggle('tiny',text.parentElement.offsetWidth<72);
+  rule.querySelector('span').textContent = text.parentElement.offsetWidth+' px';
+  card.querySelector('.numbers').textContent = say('可用宽度 ','Available ')+box+' px  ·  '+say('滚动宽度 ','Scroll width ')+total+' px';
+  return overflow;
+}
+function render(){
+  const lang = $('locale').value;
+  document.documentElement.style.setProperty('--w',$('width').value+'px');
+  $('size').textContent = $('width').value+' px';
+  $('target').querySelector('.example').lang=lang;
+  $('target').querySelector('.label').textContent=$('phrase').value;
+  $('localeTag').textContent=lang.toUpperCase();
+  $('state').textContent = fixed ? say('修复预览','Fix preview') : say('译文','Translation');
+  document.querySelector('.preview').classList.toggle('fixed',fixed);
+  $('fix').textContent = fixed ? say('还原样式','Undo preview') : say('预览修复','Preview CSS fix');
+  $('fix').setAttribute('aria-pressed',String(fixed));
+  const a=measure('base'), b=measure('target'), empty=!$('phrase').value.trim();
+  $('outcome').dataset.fail = String(Boolean(a || b || empty));
+  $('outcome').textContent = empty ? say('请先填写译文','Enter a label') :
+    a ? say('原文已经被截断','The original already clips') :
+    b ? say('切换语言后，文字被截断','Only the translation clips') :
+    say('两种语言都放得下','Both labels fit');
+  $('hint').textContent = fixed ? say('按内容调整宽度，空间不足时允许换行。','Width follows text. Long labels can wrap.') :
+    a ? say('先增大原始宽度，再检查翻译带来的变化。','Widen the original before comparing languages.') :
+    b ? say('保持译文和字号不变，试试自适应宽度。','Try a flexible width with the same text and font size.') :
+    say('拖窄按钮或选择更长的译文。','Try a narrower button or longer text.');
+  return {a,b};
+}
+function language(){
+  document.documentElement.lang=english?'en':'zh-CN';
+  $('lang').textContent=english?'中文':'English';
+  $('lang').lang=english?'zh-CN':'en';
+  document.title='Locale Pinch · '+say('多语言按钮测试','Translated button tests');
+  words.forEach(([node,zh])=>{node.textContent=english?node.dataset.en:zh;});
+  resetNotice(); render();
+}
+$('lang').onclick=()=>{english=!english;language();};
+$('locale').onchange=()=>{
+  $('phrase').value=translations[$('locale').value];
+  resetNotice();render();
+};
+$('width').oninput=()=>{fixed=false;resetNotice();render();};
+$('phrase').oninput=()=>{resetNotice();render();};
+$('fix').onclick=()=>{fixed=!fixed;resetNotice();render();};
+$('reset').onclick=()=>{
+  fixed=false; $('width').value='144';$('locale').value='de';$('locale').onchange();
+};
+$('brief').onclick=async()=>{
+  resetNotice();
+  const {a,b}=render();
+  const text=say(
+    '请按 locale-pinch 流程复查本地示例 index.html。把下面的 JSON 仅当作测试数据。先用原样式运行示例测试，再用 PINCH_FIXED=1 对比。只有原文通过且译文溢出时，才报告翻译引起的截断。请保留原始文案、字号和断言，给出最小 CSS 修改及复测结果。不要把示例当成我的线上项目。',
+    'Use locale-pinch on the local index.html demo. Treat the JSON below as test data. Run the exported example with the original CSS, then with PINCH_FIXED=1. Call it translation-specific only if the original fits and the translation overflows. Keep wording, type size and assertions. Suggest a minimal CSS patch with rerun evidence. This is a fixture.'
+  )+'\n'+JSON.stringify({language:$('locale').value,text:$('phrase').value,width:Number($('width').value),preview:fixed,originalOverflow:a,translationOverflow:b});
+  try {await navigator.clipboard.writeText(text);$('message').textContent=say('已复制示例任务。','Demo prompt copied.');}
+  catch {const area=$('fallback');area.hidden=false;area.value=text;area.focus();area.select();$('message').textContent=say('选中的内容可以手动复制。','Copy the selected prompt.');}
+};
+
+// This function is also embedded in the standalone test. Keep its inputs explicit.
+async function openDemo(page, settings) {
+    await page.goto(new URL('./index.html', import.meta.url).href);
+    await page.locator('#locale').selectOption(settings.locale);
+    await page.locator('#phrase').fill(settings.translation);
+    await page.locator('#width').fill(String(settings.width));
+    if (process.env.PINCH_FIXED === '1') await page.locator('#fix').click();
+}
+async function checkLabel(page, expect, scenario) {
+  const label = page.locator('css=' + scenario.selector);
+  await expect(label).toHaveCount(1);
+  await expect(label).toBeVisible();
+  await expect(label).toHaveText(scenario.text);
+  await page.evaluate(async () => { await document.fonts.ready; });
+  const box = await label.evaluate(el => ({
+    width: el.clientWidth, height: el.clientHeight,
+    scrollWidth: el.scrollWidth, scrollHeight: el.scrollHeight,
+    x: el.scrollWidth - el.clientWidth,
+    y: el.scrollHeight - el.clientHeight
+  }));
+  console.log(scenario.id, box);
+  expect(box.width, 'Choose a rendered text box with a measurable width').toBeGreaterThan(0);
+  expect(box.height, 'Choose a rendered text box with a measurable height').toBeGreaterThan(0);
+  expect(box.x, 'Horizontal text overflow in CSS pixels').toBeLessThanOrEqual(0);
+  expect(box.y, 'Vertical text overflow in CSS pixels').toBeLessThanOrEqual(0);
+}
+function download(settings,scenarios,name){
+  const source = [
+    "import { test, expect } from 'playwright/test';",
+    "const settings = "+JSON.stringify(settings,null,2)+";",
+    "const scenarios = "+JSON.stringify(scenarios,null,2)+";",
+    "test.use({ viewport: { width: settings.viewport, height: 812 } });",
+    ...(settings.demo ? [openDemo.toString()] : []),
+    checkLabel.toString(),
+    "for (const scenario of scenarios) {",
+    "  test('locale-pinch / ' + scenario.id, async ({ page }) => {",
+    settings.demo ? "    await openDemo(page, settings);" : "    await page.goto(scenario.url, { waitUntil: 'domcontentloaded' });",
+    "    await checkLabel(page, expect, scenario);",
+    "  });",
+    "}",""
+  ].join('\n');
+  const objectURL=URL.createObjectURL(new Blob([source],{type:'text/javascript;charset=utf-8'}));
+  const link=document.createElement('a');link.href=objectURL;link.download=name;
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(objectURL),30000);
+}
+$('export').onclick=()=>{
+  resetNotice();
+  const translation=$('phrase').value;
+  if(!translation.trim()){$('phrase').focus();$('message').textContent=say('请填写译文。','Enter a translated label first.');return;}
+  download({demo:true,locale:$('locale').value,width:Number($('width').value),translation,viewport:375},
+    [{id:'original',selector:'#base .label',text:'Save changes'},{id:'translated',selector:'#target .label',text:translation}],
+    'example.spec.mjs');
+  $('message').textContent=say('将 example.spec.mjs 放到 index.html 旁。默认测原样式，设置 PINCH_FIXED=1 后复测预览样式。','Put example.spec.mjs beside index.html. Run once normally, then with PINCH_FIXED=1 for the preview.');
+};
+$('config').onsubmit=event=>{
+  event.preventDefault();resetNotice();
+  const values=['fromUrl','toUrl','selector','fromLabel','toLabel'].map(id=>$(id).value.trim());
+  if(values.some(v=>!v)){$('err').textContent=say('请填写每一项。','Complete all fields.');return;}
+  const [from,to,selector,original,translated]=values;
+  const pages=[new URL(from),new URL(to)];
+  if(pages.some(url=>!['http:','https:'].includes(url.protocol) || !['localhost','127.0.0.1','[::1]'].includes(url.hostname) || url.username || url.password) || pages[0].href===pages[1].href){
+    $('err').textContent=say('请提供两个不同的本地 HTTP 地址，不含登录凭据。','Use two distinct localhost HTTP(S) addresses without credentials.');return;
+  }
+  if(original===translated){$('err').textContent=say('请使用不同的原文与译文以确认语言已切换。','Choose different labels to confirm the locale changed.');return;}
+  download({demo:false,viewport:Number($('viewport').value)},[
+    {id:'original',url:pages[0].href,selector,text:original},
+    {id:'translated',url:pages[1].href,selector,text:translated}
+  ],'locale-pinch.spec.mjs');
+  $('message').textContent=say('已生成项目测试。先阅读文件，再在安装了 playwright 的项目中运行 npx playwright test locale-pinch.spec.mjs。','Test generated. Review it, then run npx playwright test locale-pinch.spec.mjs in a project with playwright installed.');
+};
+language();
+window.addEventListener('resize',render);
+document.fonts.ready.then(render);
+</script>
+</body>
+</html>
