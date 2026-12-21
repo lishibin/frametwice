@@ -2,9 +2,11 @@
 
 **让编程 Agent 为同一项功能制作横版演示、竖版短片和 README 动图。**
 
-[English](README.md) · [Agent Skill](skills/frametwice/SKILL.md) · [分镜格式](STORY.md) · [可运行示例](examples/locale-pinch/story.json)
+**[免安装观看 16 秒演示](https://lishibin.github.io/frametwice/?lang=zh)** · [对比第 4.6 秒的点击位置](https://lishibin.github.io/frametwice/?lang=zh&view=both&t=4.6) · [下载演示文件](https://github.com/lishibin/frametwice/releases) · [English](README.md)
 
-![Locale Pinch 在桌面和手机宽度下分别执行同一份分镜](media/frametwice.gif)
+[![Locale Pinch 在桌面和手机宽度下分别执行同一份分镜](media/frametwice.gif)](https://lishibin.github.io/frametwice/?lang=zh)
+
+[Agent Skill](skills/frametwice/SKILL.md) · [分镜格式](STORY.md) · [可运行示例](examples/locale-pinch/story.json)
 
 桌面宽度下按钮并排显示，到了手机宽度，按钮可能改成上下排列或收进菜单。FrameTwice 在两个独立浏览器环境里分别操作网页、测量目标位置和验证结果。任意一步失败，程序会指出是哪个画幅、哪个镜头。
 
@@ -13,6 +15,8 @@
 准备 Node.js 20+、带 libx264 和 AAC 的 FFmpeg、ffprobe、Chrome 或 Playwright Chromium，以及能显示简体中文的字体。运行内置示例不需要模型密钥或云端账号。
 
 ```sh
+git clone --depth 1 https://github.com/lishibin/frametwice.git
+cd frametwice
 npm ci
 npm run doctor
 npm run demo

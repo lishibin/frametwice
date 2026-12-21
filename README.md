@@ -2,9 +2,11 @@
 
 **Give your coding agent one product walkthrough. Get a desktop video, a vertical video and a README GIF.**
 
-[简体中文](README.zh-CN.md) · [Agent instructions](skills/frametwice/SKILL.md) · [Storyboard format](STORY.md) · [Working example](examples/locale-pinch/story.json)
+**[Watch the 16-second demo](https://lishibin.github.io/frametwice/?lang=en)** · [Compare the clicks at 4.6 s](https://lishibin.github.io/frametwice/?lang=en&view=both&t=4.6) · [Downloads](https://github.com/lishibin/frametwice/releases) · [简体中文](README.zh-CN.md)
 
-![The same Locale Pinch walkthrough in two layouts, first showing a truncated German label, then a CSS fix, a French label and an exported test.](media/frametwice.gif)
+[![The same Locale Pinch walkthrough in two layouts, first showing a truncated German label, then a CSS fix, a French label and an exported test.](media/frametwice.gif)](https://lishibin.github.io/frametwice/?lang=en)
+
+[Agent instructions](skills/frametwice/SKILL.md) · [Storyboard format](STORY.md) · [Working example](examples/locale-pinch/story.json)
 
 FrameTwice opens your web app twice in fresh browser contexts. It measures each layout, performs the actions and checks their outcomes. A missing mobile control or a failed assertion stops the export at the exact shot.
 
@@ -13,6 +15,8 @@ FrameTwice opens your web app twice in fresh browser contexts. It measures each 
 You'll need Node.js 20+, FFmpeg with libx264 and AAC, ffprobe, and Chrome or Playwright Chromium. Install a Chinese font such as Noto Sans CJK SC for the Chinese example. No API key, model server or account is needed to render the example.
 
 ```sh
+git clone --depth 1 https://github.com/lishibin/frametwice.git
+cd frametwice
 npm ci
 npm run doctor
 npm run demo
